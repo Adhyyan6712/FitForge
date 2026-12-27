@@ -31,6 +31,15 @@ check(!run({notes:'knee pain'}).textContent.includes('Leg press'),'knee')
 check(run({budget:900}).textContent.includes('Over budget'),'low')
 check(!run({budget:4200,diet:1}).textContent.includes('Over budget'),'4200')
 check(!run({budget:6300,diet:1}).textContent.includes('Over budget'),'6300')
+for (hi of [false,true]) {
+ const fast = run({weight:85,target:70,months:3})
+ check(fast.querySelectorAll('details').length===15 && fast.querySelector('[role=status]'),'interim schedule')
+ check(plan.target===70 && fast.textContent.includes('79.5 kg'),'original goal preserved')
+ check(run({notes:'belly fat'}).querySelector('li'),'goal in health notes')
+ check(run({notes:'no medical conditions'}).querySelector('li'),'clear note')
+ check(run({target:45}).querySelector('button[onclick="revise(0)"]'),'weight review')
+ check(run({notes:'high BP'}).querySelector('button[onclick="revise(2)"]'),'health review')
+}
 return {count,errors}
 });console.log(tests);assert.deepEqual(tests.errors,[])
 }finally{await browser.close()}})()
