@@ -10,7 +10,7 @@ Serve the static app with `python3 -m http.server 3000 --directory docs` and ope
 
 ## Deployment
 
-In repository Settings → Pages, choose **Deploy from a branch**, **main**, **/docs**, then Save. Updates to docs on main publish automatically. Keep the model and WebAssembly files in the published directory.
+GitHub Pages serves the root of the `gh-pages` branch. The source lives in `docs/` on `main`. To release a new version, publish the contents of `docs/` (including `.nojekyll` and `wasm/`) at the root of `gh-pages`. Changes to `main` alone do not trigger a release.
 
 ## Tests
 
